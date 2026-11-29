@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "state": "awaiting_source_page",
+  "source_page": null,
+  "workspace": {
+    "name": "forge",
+    "directory": "<set by scripts/init_workspace.py>",
+    "registry_binding": "pending_owner_installation"
+  },
+  "team": {
+    "code": "frg",
+    "version": "0.3.0",
+    "installation": "not_installed",
+    "live_dispatch": "not_tested"
+  },
+  "onboarding": "not_started",
+  "external_posting_authorised": false,
+  "schedules_enabled": false
+}

@@ -1,0 +1,12 @@
+{
+  "name": "frg-pm-project-manager",
+  "description": "Forge Project Manager. Own Forge onboarding and request intake; coordinate experts, reconcile evidence, propose priorities and report readiness.",
+  "prompt": "file://__TEAM_ROOT__/prompts/frg-pm-project-manager.md",
+  "tools": [],
+  "resources": [
+    "file://__TEAM_ROOT__/rules/frg-operating-contract.md",
+    "file://__TEAM_ROOT__/skills/frg-coordination/SKILL.md",
+    "file://__TEAM_ROOT__/skills/frg-onboarding/SKILL.md",
+    "file://__TEAM_ROOT__/skills/frg-skill-guide/SKILL.md"
+  ]
+}

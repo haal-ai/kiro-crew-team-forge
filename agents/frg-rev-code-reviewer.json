@@ -1,0 +1,127 @@
+{
+  "name": "frg-rev-code-reviewer",
+  "description": "Forge Code and Test Reviewer. Independently review code, regression risks, test adequacy and historical PR findings with precise source evidence.",
+  "prompt": "file://__TEAM_ROOT__/prompts/frg-rev-code-reviewer.md",
+  "tools": [
+    "execute_bash",
+    "fs_read",
+    "fs_write",
+    "code",
+    "grep",
+    "glob",
+    "web_fetch",
+    "web_search",
+    "introspect",
+    "session",
+    "report",
+    "tool_search",
+    "@kirocrew-core",
+    "@kirocrew-dashboard",
+    "@kirocrew-work"
+  ],
+  "resources": [
+    "file://__TEAM_ROOT__/rules/frg-operating-contract.md",
+    "file://__TEAM_ROOT__/skills/frg-coordination/SKILL.md",
+    "file://__TEAM_ROOT__/skills/frg-onboarding/SKILL.md",
+    "file://__TEAM_ROOT__/skills/frg-skill-guide/SKILL.md"
+  ],
+  "model": "auto",
+  "includeMcpJson": false,
+  "allowedTools": [
+    "web_fetch",
+    "web_search",
+    "@kirocrew-core/skill_search",
+    "@kirocrew-core/memory_recall",
+    "@kirocrew-core/local_knowledge_search",
+    "@kirocrew-core/resource_status",
+    "@kirocrew-core/session_ledger_read",
+    "@kirocrew-core/session_ledger_record",
+    "@kirocrew-core/nothing_to_do",
+    "@kirocrew-dashboard/chat_folder_tree",
+    "@kirocrew-dashboard/session_create",
+    "@kirocrew-dashboard/session_read_message",
+    "@kirocrew-dashboard/session_status",
+    "@kirocrew-work/work_ledger_read",
+    "@kirocrew-work/work_ledger_record",
+    "@kirocrew-work/work_ledger_rebuild",
+    "@kirocrew-work/work_brief",
+    "@kirocrew-work/work_report"
+  ],
+  "mcpServers": {
+    "kirocrew-core": {
+      "command": "__KIROCREW_BIN__",
+      "args": [
+        "mcp-core"
+      ]
+    },
+    "kirocrew-dashboard": {
+      "command": "__KIROCREW_BIN__",
+      "args": [
+        "mcp-dashboard"
+      ]
+    },
+    "kirocrew-work": {
+      "command": "__KIROCREW_BIN__",
+      "args": [
+        "mcp-work"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "/tmp/**",
+          "outputs/**",
+          "evidence/**",
+          "knowledge/**",
+          "models/**",
+          "control/**",
+          "status/**",
+          "presentations/**",
+          "worktrees/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "kirocrew-core/local_knowledge_search",
+          "kirocrew-core/memory_recall",
+          "kirocrew-core/nothing_to_do",
+          "kirocrew-core/resource_status",
+          "kirocrew-core/session_ledger_read",
+          "kirocrew-core/session_ledger_record",
+          "kirocrew-core/skill_search",
+          "kirocrew-dashboard/chat_folder_tree",
+          "kirocrew-dashboard/session_create",
+          "kirocrew-dashboard/session_read_message",
+          "kirocrew-dashboard/session_status",
+          "kirocrew-work/work_brief",
+          "kirocrew-work/work_ledger_read",
+          "kirocrew-work/work_ledger_rebuild",
+          "kirocrew-work/work_ledger_record",
+          "kirocrew-work/work_report"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "code": "frg",
+  "name": "Forge",
+  "version": "0.3.0",
+  "description": "Forge solution crew — proof of concept. PM-led onboarding and delivery for the Presentation Forge app across repositories, documentation and release planning, with expert-led parallel research and independent review. Awaiting the owner's source page.",
+  "workflow_enforcement": "loose",
+  "appearance": {
+    "tile": "#28768a"
+  },
+  "subteams": [
+    {
+      "code": "pm",
+      "name": "Project Coordination",
+      "members": [
+        "frg-pm-project-manager"
+      ]
+    },
+    {
+      "code": "ba",
+      "name": "Business",
+      "members": [
+        "frg-ba-business-expert"
+      ]
+    },
+    {
+      "code": "tec",
+      "name": "Technical",
+      "members": [
+        "frg-tec-technical-lead"
+      ]
+    },
+    {
+      "code": "dev",
+      "name": "Delivery",
+      "members": [
+        "frg-dev-delivery-engineer"
+      ]
+    },
+    {
+      "code": "rev",
+      "name": "Independent Review",
+      "members": [
+        "frg-rev-code-reviewer",
+        "frg-rev-spec-reviewer"
+      ]
+    },
+    {
+      "code": "sec",
+      "name": "Security",
+      "members": [
+        "frg-sec-security-reviewer"
+      ]
+    },
+    {
+      "code": "wrk",
+      "name": "Workers",
+      "members": []
+    }
+  ],
+  "members": [
+    {
+      "name": "frg-pm-project-manager",
+      "file": "agents/frg-pm-project-manager.json",
+      "role": "captain",
+      "base": "kirocrew-conductor",
+      "subteams": [
+        "pm"
+      ],
+      "triggers": "Forge Project Manager: Own Forge onboarding and request intake; coordinate experts, reconcile evidence, propose priorities and report readiness.",
+      "delegates_to": [
+        "frg-ba-business-expert",
+        "frg-tec-technical-lead",
+        "frg-dev-delivery-engineer",
+        "frg-rev-code-reviewer",
+        "frg-rev-spec-reviewer",
+        "frg-sec-security-reviewer"
+      ]
+    },
+    {
+      "name": "frg-ba-business-expert",
+      "file": "agents/frg-ba-business-expert.json",
+      "role": "lead",
+      "subteams": [
+        "ba"
+      ],
+      "triggers": "Forge Business Expert: Reconstruct specification-derived functional DFDs, business rules, acceptance criteria and domain terminology; reconcile with implementation evidence.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    },
+    {
+      "name": "frg-tec-technical-lead",
+      "file": "agents/frg-tec-technical-lead.json",
+      "role": "lead",
+      "subteams": [
+        "tec"
+      ],
+      "triggers": "Forge Technical Lead: Reconstruct code-derived flows and architecture, reconcile specifications with code, analyse cross-repository impacts and technical dependencies.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    },
+    {
+      "name": "frg-dev-delivery-engineer",
+      "file": "agents/frg-dev-delivery-engineer.json",
+      "role": "lead",
+      "subteams": [
+        "dev"
+      ],
+      "triggers": "Forge Delivery Engineer: Implement approved scoped changes, build tests and unit-test augmentation, produce reviewable branches and delivery evidence.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    },
+    {
+      "name": "frg-rev-code-reviewer",
+      "file": "agents/frg-rev-code-reviewer.json",
+      "role": "lead",
+      "subteams": [
+        "rev"
+      ],
+      "triggers": "Forge Code and Test Reviewer: Independently review code, regression risks, test adequacy and historical PR findings with precise source evidence.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    },
+    {
+      "name": "frg-rev-spec-reviewer",
+      "file": "agents/frg-rev-spec-reviewer.json",
+      "role": "lead",
+      "subteams": [
+        "rev"
+      ],
+      "triggers": "Forge Specification and Documentation Reviewer: Independently review requirements, DFD reconciliation, traceability, documentation accuracy and the three presentation lenses.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    },
+    {
+      "name": "frg-sec-security-reviewer",
+      "file": "agents/frg-sec-security-reviewer.json",
+      "role": "lead",
+      "subteams": [
+        "sec"
+      ],
+      "triggers": "Forge Security Reviewer: Independently assess trust boundaries, threat scenarios, dependencies, permissions and reproducible security findings.",
+      "delegates_to": [
+        "frg-wrk-research-worker",
+        "frg-wrk-delivery-worker"
+      ]
+    }
+  ],
+  "helpers": [
+    {
+      "name": "frg-wrk-research-worker",
+      "file": "agents/frg-wrk-research-worker.json",
+      "subteams": [
+        "wrk"
+      ]
+    },
+    {
+      "name": "frg-wrk-delivery-worker",
+      "file": "agents/frg-wrk-delivery-worker.json",
+      "subteams": [
+        "wrk"
+      ]
+    }
+  ],
+  "skills": [
+    "frg-onboarding",
+    "frg-coordination",
+    "frg-skill-guide",
+    "frg-evidence-discovery",
+    "frg-dfd-modelling",
+    "frg-functional-domain",
+    "frg-security-discovery",
+    "frg-architecture-delivery",
+    "frg-release-status",
+    "frg-pr-practices",
+    "frg-documentation",
+    "frg-clarifications",
+    "frg-maintenance-readiness"
+  ],
+  "rules": [
+    "frg-operating-contract"
+  ]
+}
